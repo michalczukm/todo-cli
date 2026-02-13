@@ -116,8 +116,17 @@ Respond ONLY with JSON, no markdown fences:
   }
 
   const data = await res.json();
+  if (!data.content?.[0]?.text) {
+    console.error("Unexpected Anthropic API response:", JSON.stringify(data));
+    process.exit(1);
+  }
   const text = data.content[0].text;
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch {
+    console.error(`Failed to parse LLM response as JSON:\n${text}`);
+    process.exit(1);
+  }
 }
 
 async function createTask(
@@ -152,7 +161,7 @@ async function createTask(
 async function main() {
   const todo = process.argv[2];
   if (!todo) {
-    console.error("Usage: bun run index.ts <todo>");
+    console.error('Usage: bun run index.ts "<todo text>"');
     process.exit(1);
   }
 
@@ -172,4 +181,7 @@ async function main() {
   await createTask(classification.title, description, config.todoistToken);
 }
 
-main();
+main().catch((err) => {
+  console.error("Unexpected error:", err);
+  process.exit(1);
+});
