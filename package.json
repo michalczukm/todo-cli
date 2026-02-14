@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "bun run index.ts",
-    "build": "bun build --compile --target=bun-darwin-arm64 ./index.ts --outfile todo"
+    "build": "source .env && bun build --compile --env=inline --target=bun-darwin-arm64 ./index.ts --outfile ./dist/todo",
+    "shell": "bash setup-path.sh"
   },
   "dependencies": {
     "meow": "^14.0.0"

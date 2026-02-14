@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const TODOIST_API_BASE = "https://api.todoist.com/api/v1";
-const CACHE_DIR = join(homedir(), ".todoist-cli");
+const CACHE_DIR = join(homedir(), ".todo-cli");
 const CACHE_FILE = join(CACHE_DIR, "projects.json");
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 

@@ -23,8 +23,20 @@ The suggested project is appended as a `#project-name` tag in the task descripti
 
 ## Usage
 
-```
+### Dev
+
+```sh
 bun run index.ts "Buy groceries and plan meals for the week, check what's in the fridge first"
 ```
 
-Projects are fetched from your Todoist account and cached at `~/.todoist-cli/projects.json` for 24 hours.
+### Convenient 😊
+
+Build is for macOS, just change the `--target` flag if needed.
+⚠️ Only zsh supported in `shell` script.
+
+```sh
+bun run build # Creates a `todo` executable in "dist"
+bun run shell # Copies executable to ~/.todoist-cli and sets the $PATH in .zshrc
+```
+
+Projects are fetched from your Todoist account and cached at `~/.todo-cli/projects.json` for 24 hours.
